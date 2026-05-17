@@ -51,7 +51,7 @@ Create `~/brain/INDEX.md` if it doesn't exist:
 ```markdown
 # Brain Index
 
-Personal knowledge base. Last updated: {date}.
+Personal knowledge base.
 
 ## Categories
 
@@ -62,11 +62,9 @@ Personal knowledge base. Last updated: {date}.
 - [Learning](Learning/) — things being studied, TILs, course notes
 - [Reference](Reference/) — bookmarks, cheat sheets, how-tos
 - [Journal](Journal/) — daily logs, reflections, status updates
-
-## Recent
-
-<!-- 10 most recently modified notes, auto-updated -->
 ```
+
+INDEX.md is a static directory description for humans browsing the repo. Do NOT attempt to keep it updated with recent notes — use the `status` command for live overviews instead.
 
 ## Note Format
 
@@ -108,7 +106,6 @@ Then:
 - Generate a sensible filename from the title
 - If the category has existing subdirectories and the note clearly belongs in one, place it there (e.g., a Hearth-related project note goes in `Projects/Hearth/`)
 - If none fit, place it directly in the category root — don't create a new subdir for a single note
-- Update INDEX.md recent section
 - Suggest related existing notes to link
 
 ### `find` / `search` — Search the knowledge base
@@ -218,16 +215,6 @@ When information from any source (Claude auto-memory, BooxGo notes, conversation
 3. Update INDEX.md
 
 Never move or modify the source — only copy the information into a new Reference note.
-
-## Updating INDEX.md
-
-After any write operation (add, link, journal, tag changes), update the "Recent" section of `~/brain/INDEX.md` with the 10 most recently modified notes:
-
-```bash
-find ~/brain -name "*.md" -not -name "INDEX.md" -newer ~/brain/INDEX.md | head -10
-```
-
-Use `stat` or `find` to get modification times and sort by most recent.
 
 ## Interaction Style
 
