@@ -26,6 +26,18 @@ The knowledge base lives at `~/brain` with these category subdirectories:
 └── BooxGo/           # handwritten notes synced from Boox tablet (managed by boox-sync skill)
 ```
 
+### Subdirectories within categories
+
+Categories can contain subdirectories to group related notes (e.g., `Projects/my-app/`, `Ideas/work/`). These are user-created and organic — **never hardcode or prescribe specific subdirectory names**.
+
+When working with categories that have subdirectories:
+- **Discover** what exists: `ls ~/brain/{Category}/` to see both files and subdirs
+- **Respect** the structure: when adding a note that clearly belongs in an existing subdir, place it there
+- **Offer** to create a new subdir when a user is adding multiple related notes to the same category
+- **List/search** recursively: always use `find` or `grep -r` to include notes in subdirs
+- **Never flatten**: don't move notes out of subdirs into the parent category
+- **Show paths** relative to the category when listing: `Projects/my-app/setup.md`, not just `setup.md`
+
 ## Bootstrap
 
 On first use (or if `~/brain` doesn't exist), create the full directory structure and INDEX.md:
@@ -94,6 +106,8 @@ Ask the user for:
 Then:
 - Create the file with proper frontmatter
 - Generate a sensible filename from the title
+- If the category has existing subdirectories and the note clearly belongs in one, place it there (e.g., a Hearth-related project note goes in `Projects/Hearth/`)
+- If none fit, place it directly in the category root — don't create a new subdir for a single note
 - Update INDEX.md recent section
 - Suggest related existing notes to link
 
@@ -106,24 +120,38 @@ Search across all notes using:
 
 Present results with title, category, tags, and a brief excerpt. Offer to open/read any result.
 
-When searching:
+When searching, always search recursively to include subdirectories:
 ```bash
-# Full-text search
+# Full-text search (recursive, includes subdirs)
 grep -rl "{query}" ~/brain/ --include="*.md"
 
 # Tag search
 grep -rl "tags:.*{tag}" ~/brain/ --include="*.md"
 ```
 
+Show results with their full relative path: `Projects/MX/audit-automation.md`, not just `audit-automation.md`.
+
 ### `list` — Browse a category
 
 List all notes in a category, sorted by last updated. Show:
 - Title (from frontmatter)
+- Relative path within the category (if in a subdirectory)
 - Status
 - Tags
 - Created/updated dates
 
-If no category specified, show counts per category and ask which to browse.
+If the category has subdirectories, show them as groups:
+```
+Projects/
+  Hearth/
+    - Todos (active, 2026-05-12)
+  MX/
+    - audit-automation (draft, 2026-05-12)
+    - payment-risk (draft, 2026-05-12)
+  - standalone-note (draft, 2026-05-10)
+```
+
+Always search recursively with `find ~/brain/{Category} -name '*.md'`. If no category specified, show counts per category (including notes in subdirs) and ask which to browse.
 
 ### `link` — Connect related notes
 
@@ -160,8 +188,8 @@ Shortcut for adding a journal entry:
 ### `status` — Overview dashboard
 
 Show a summary:
-- Total notes per category
-- Recent activity (last 5 modified)
+- Total notes per category (count recursively to include subdirs; show subdir breakdown for categories that have them)
+- Recent activity (last 5 modified, with full relative paths)
 - Tag cloud (top 10 tags by frequency)
 - Draft count
 - Orphan count
